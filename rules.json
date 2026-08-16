@@ -1,0 +1,49 @@
+{
+  "version": "0.1.0",
+  "thresholds": {
+    "suspicious": 3,
+    "phishing": 7
+  },
+  "url": {
+    "maxLengthSafe": 75,
+    "maxSubdomains": 3,
+    "maxSpecialChars": 4,
+    "keywords": [
+      "login", "signin", "sign-in", "secure", "verify", "account",
+      "update", "confirm", "banking", "paypal", "sberbank", "tinkoff",
+      "gosuslugi", "password", "credential", "authenticate", "wallet",
+      "recovery", "support", "helpdesk", "service-center"
+    ],
+    "weights": {
+      "url_long":        1,
+      "ip_host":         3,
+      "many_subdomains": 2,
+      "keyword_hit":     2,
+      "no_https":        1,
+      "special_chars":   1,
+      "port_in_url":     2
+    }
+  },
+  "dom": {
+    "externalLinksRatio": 0.8,
+    "weights": {
+      "has_password_field": 2,
+      "ext_links_ratio":    2,
+      "no_csp":             1,
+      "favicon_mismatch":   2,
+      "hidden_inputs":      1,
+      "no_title":           1,
+      "iframe_suspicious":  2
+    }
+  },
+  "whitelist": [
+    "google.com",
+    "youtube.com",
+    "yandex.ru",
+    "mail.ru",
+    "vk.com",
+    "ok.ru",
+    "github.com",
+    "wikipedia.org"
+  ]
+}

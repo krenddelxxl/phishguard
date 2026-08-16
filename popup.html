@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      width: 320px;
+      background: #ffffff;
+      color: #1a1a1a;
+    }
+
+    /* Шапка */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+    .header-logo {
+      font-size: 20px;
+      line-height: 1;
+    }
+    .header-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+    .header-sub {
+      font-size: 11px;
+      color: #888;
+      margin-top: 1px;
+    }
+
+    /* Статус-карточка */
+    .status-card {
+      margin: 12px 14px;
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .status-card.safe       { background: #f0faf2; border: 1px solid #b2dfbc; }
+    .status-card.suspicious { background: #fffbf0; border: 1px solid #ffe082; }
+    .status-card.phishing   { background: #fff5f5; border: 1px solid #ffcdd2; }
+    .status-card.loading    { background: #f5f5f5; border: 1px solid #e0e0e0; }
+
+    .status-icon {
+      font-size: 28px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .status-text-wrap { flex: 1; }
+    .status-label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .safe       .status-label { color: #2e7d32; }
+    .suspicious .status-label { color: #e65100; }
+    .phishing   .status-label { color: #c62828; }
+    .loading    .status-label { color: #757575; }
+
+    .status-score {
+      font-size: 11px;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* URL */
+    .url-block {
+      padding: 0 14px 10px;
+    }
+    .url-text {
+      font-size: 11px;
+      color: #555;
+      word-break: break-all;
+      line-height: 1.4;
+      background: #f7f7f7;
+      border-radius: 6px;
+      padding: 6px 8px;
+    }
+
+    /* Признаки */
+    .flags-section { padding: 0 14px 12px; }
+    .flags-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .flag-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 12px;
+      color: #333;
+      line-height: 1.4;
+    }
+    .flag-item:last-child { border-bottom: none; }
+    .flag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+    .flag-dot.w1 { background: #FFC107; }
+    .flag-dot.w2 { background: #FF5722; }
+    .flag-dot.w3 { background: #D32F2F; }
+    .flag-weight {
+      margin-left: auto;
+      font-size: 10px;
+      color: #aaa;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .no-flags {
+      font-size: 12px;
+      color: #aaa;
+      font-style: italic;
+    }
+
+    /* Подвал */
+    .footer {
+      padding: 8px 14px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #f0f0f0;
+    }
+    .ts-text {
+      font-size: 10px;
+      color: #bbb;
+    }
+    .whitelist-badge {
+      font-size: 10px;
+      color: #2e7d32;
+      background: #e8f5e9;
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+    .err-text {
+      font-size: 11px;
+      color: #aaa;
+      text-align: center;
+      padding: 20px 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-logo">🛡</div>
+    <div>
+      <div class="header-title">PhishGuard</div>
+      <div class="header-sub">Анализ веб-страниц</div>
+    </div>
+  </div>
+
+  <div id="root"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

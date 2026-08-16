@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "PhishGuard",
+  "version": "0.1.0",
+  "description": "Программный модуль выявления фишинговых сайтов",
+
+  "permissions": [
+    "webNavigation",
+    "scripting",
+    "storage",
+    "activeTab"
+  ],
+
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PhishGuard",
+    "default_icon": {
+      "16": "icons/icon_gray_16.png",
+      "48": "icons/icon_gray_48.png"
+    }
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": ["rules.json"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "icons": {
+    "16": "icons/icon_gray_16.png",
+    "48": "icons/icon_gray_48.png"
+  }
+}
